@@ -1,110 +1,147 @@
-# HydroGuard AI
+# 🚀 HydroGuard AI -- AI-Based Pipeline Leak Detection & Predictive Maintenance System
 
-### AI-Based Pipeline Leak Detection & Predictive Maintenance System
+**HydroGuard AI** is an intelligent AI-powered pipeline monitoring and
+predictive maintenance system designed for oil and gas pipeline
+infrastructure.
 
-HydroGuard AI is an AI-powered pipeline monitoring and decision-support project that combines **Digital Twin simulation**, **LSTM-based leak severity prediction**, **Isolation Forest anomaly detection**, and **Deep Q-Network (DQN) reinforcement learning**.
+This project combines **Deep Learning, Machine Learning, Reinforcement
+Learning, and Digital Twin simulation** to detect abnormal pipeline
+behaviour, predict leak severity, localize potential leak sections, and
+recommend corrective actions.
 
-The system simulates pipeline sensor readings across multiple pipeline sections, detects abnormal operating behaviour, estimates leak severity, helps identify the affected section, and recommends response actions through an interactive Streamlit dashboard.
+The system monitors three pipeline sections (A, B, and C) using
+simulated pressure, flow rate, and temperature sensor readings.
 
-> **Note:** This project is a simulation and research/portfolio implementation. It is not a certified industrial safety system and should not be connected to or used to control real pipeline infrastructure.
+------------------------------------------------------------------------
 
----
+## ✨ Key Features
 
-## Key Features
+-   🏭 **Digital Twin Simulation** -- Simulates pipeline behaviour
+    across multiple sections.
+-   📉 **LSTM-Based Leak Severity Prediction** -- Predicts leak severity
+    using historical sensor sequences.
+-   🚨 **Isolation Forest Anomaly Detection** -- Identifies abnormal
+    sensor behaviour and potential pipeline disturbances.
+-   📍 **Leak Localization** -- Identifies the pipeline section
+    associated with detected anomalies.
+-   🤖 **DQN Reinforcement Learning** -- Recommends pipeline control
+    actions based on the observed environment state.
+-   🔔 **Stable Anomaly Alerts** -- Uses consecutive anomalous and
+    normal readings to reduce noisy alert transitions.
+-   📊 **Interactive Streamlit Dashboard** -- Displays sensor readings,
+    pipeline health, anomaly alerts, trends, and AI predictions.
+-   🧪 **Model Evaluation** -- Includes false-positive analysis,
+    robustness testing, and small-leak evaluation.
 
-- **Digital Twin simulation:** Simulates pipeline sections and sensor measurements such as pressure, flow, and temperature.
-- **LSTM-based leak severity prediction:** Uses sequences of sensor readings to estimate leak severity.
-- **Isolation Forest anomaly detection:** Identifies unusual sensor behaviour that may indicate a developing pipeline issue.
-- **Section-wise monitoring:** Monitors simulated pipeline sections (A, B, and C) and supports leak localization.
-- **DQN reinforcement learning:** Selects a recommended response action based on the environment state.
-- **Interactive Streamlit dashboard:** Displays sensor trends, monitoring indicators, predictions, anomaly information, and recommended actions.
-- **Evaluation and diagnostics:** Includes scripts for robustness checks and investigation of pre-leak false alarms.
+------------------------------------------------------------------------
 
-## System Architecture
+## 🏗️ System Architecture
 
-```text
-             Digital Twin Simulation
-                       |
-                       v
-          Pressure / Flow / Temperature
-                       |
-                       v
-             Sensor Data Processing
-                       |
-          +------------+------------+
-          |                         |
-          v                         v
-   LSTM Severity Prediction   Isolation Forest
-          |                   Anomaly Detection
-          |                         |
-          +------------+------------+
-                       |
-                       v
-            Pipeline Monitoring /
-               Section Analysis
-                       |
-                       v
-             DQN Decision Agent
-                       |
-                       v
-           Recommended Response
-                       |
-                       v
-             Streamlit Dashboard
+``` text
+          Digital Twin Simulation
+                    |
+                    v
+       Pipeline Sensor Readings
+       (Pressure, Flow, Temperature)
+                    |
+          +---------+---------+
+          |         |         |
+          v         v         v
+        LSTM   Isolation    DQN
+       Model    Forest     Agent
+          |         |         |
+          v         v         v
+       Leak     Anomaly    Recommended
+      Severity  Detection    Action
+          |         |
+          +----+----+
+               |
+               v
+       Pipeline Monitoring
+          & Localization
+               |
+               v
+       Streamlit Dashboard
+               |
+               v
+       Alerts, Trends and
+        AI Decision Support
 ```
 
-## Models and Components
+------------------------------------------------------------------------
 
-### 1. Digital Twin
+## 🧠 AI and Machine Learning Components
 
-The Digital Twin simulates pipeline behaviour across sections A, B, and C. It generates sensor values such as pressure, flow, and temperature and can simulate leak conditions for monitoring and evaluation.
+### 1. LSTM -- Leak Severity Prediction
 
-### 2. LSTM – Leak Severity Prediction
+-   Uses sequential pipeline sensor readings.
+-   Processes pressure, flow, and temperature features.
+-   Uses historical sensor patterns to predict leak severity.
+-   Implemented using TensorFlow/Keras.
 
-The Long Short-Term Memory (LSTM) network processes sequences of sensor readings. It is used to predict leak severity from the temporal patterns in the simulated pipeline data.
+### 2. Isolation Forest -- Anomaly Detection
 
-### 3. Isolation Forest – Anomaly Detection
+-   Detects unusual pipeline sensor behaviour.
+-   Uses section-wise anomaly detection models for Sections A, B, and C.
+-   Identifies abnormal readings using anomaly scores.
+-   Implemented using Scikit-learn.
 
-Isolation Forest is an unsupervised machine learning algorithm used to identify unusual sensor behaviour. Its output indicates whether an observation is considered normal or anomalous; it is not itself a leak-severity prediction.
+### 3. DQN -- Reinforcement Learning
 
-### 4. DQN – Reinforcement Learning
+-   Uses Deep Q-Networks to learn pipeline control decisions.
+-   Evaluates the pipeline environment state.
+-   Selects actions based on learned Q-values.
 
-A Deep Q-Network agent selects a recommended action from the simulated environment state. The action set includes:
+**Available actions:**
 
-| Action | Description |
-|---|---|
-| 0 | Do Nothing |
-| 1 | Reduce Pressure |
-| 2 | Close Valve A |
-| 3 | Close Valve B |
-| 4 | Emergency Shutdown |
+  Action   Description
+  -------- --------------------
+  0        Do Nothing
+  1        Reduce Pressure
+  2        Close Valve A
+  3        Close Valve B
+  4        Emergency Shutdown
 
-These are simulated decision-support actions, not commands for real equipment.
+Implemented using PyTorch.
 
-## Project Structure
+### 4. Digital Twin
 
-The following is the intended structure. Adjust filenames if your local project differs.
+-   Simulates three pipeline sections.
+-   Generates pressure, flow, and temperature readings.
+-   Simulates leak conditions and sensor variations.
+-   Provides a controlled environment for testing AI models.
 
-```text
-HydroGuard-AI/
+------------------------------------------------------------------------
+
+## 🏗️ Project Structure
+
+``` text
+hydroguard-ai/
+│
 ├── app/
 │   └── dashboard.py
+│
 ├── data/
 │   └── simulate_data.py
+│
 ├── environment/
 │   ├── digital_twin.py
 │   └── pipeline_env.py
+│
 ├── models/
 │   ├── anomaly_detector.py
-│   ├── dqn_agent.py
-│   └── lstm_model.py
+│   ├── lstm_model.py
+│   └── dqn_agent.py
+│
 ├── models_saved/
-│   ├── anomaly_model.pkl
-│   ├── dqn_model.pth
 │   ├── lstm_model.keras
-│   └── scaler.pkl
+│   ├── scaler.pkl
+│   ├── dqn_model.pth
+│   └── anomaly_model.pkl
+│
 ├── utils/
-│   └── preprocessing.py
+│   └── preprocessing2.py
+│
 ├── main.py
 ├── train_rl.py
 ├── evaluate_robustness.py
@@ -113,127 +150,207 @@ HydroGuard-AI/
 └── README.md
 ```
 
-## Tech Stack
+*Note: This structure highlights the main project components. Adjust
+filenames to match the actual files in your repository. Additional
+diagnostic scripts and evaluation output folders may also be present.*
 
-- **Language:** Python
-- **Machine Learning:** scikit-learn
-- **Deep Learning:** TensorFlow / Keras, PyTorch
-- **Reinforcement Learning:** Deep Q-Network (DQN), Gym/Gymnasium environment
-- **Data Processing:** Pandas, NumPy
-- **Visualization and Dashboard:** Matplotlib, Streamlit
-- **Model Persistence:** Joblib and framework model serialization
+------------------------------------------------------------------------
 
-## Getting Started
+## 🛠️ Tech Stack
 
-### Prerequisites
+  Category                 Technologies
+  ------------------------ --------------------------
+  Programming Language     Python
+  Machine Learning         Scikit-learn
+  Deep Learning            TensorFlow, Keras, LSTM
+  Reinforcement Learning   DQN, PyTorch
+  Anomaly Detection        Isolation Forest
+  Data Processing          Pandas, NumPy
+  Visualization            Matplotlib
+  Dashboard                Streamlit
+  Model Persistence        Joblib, Pickle, Keras
+  Environment Simulation   Custom Digital Twin, Gym
 
-- Python 3.10 or a compatible version for the dependencies in `requirements.txt`
-- Git
-- The project source files
+------------------------------------------------------------------------
 
-### 1. Clone the repository
+## 🚀 Setup and Installation
 
-Replace `<your-username>` with your GitHub username.
+### 1. Clone Repository
 
-```bash
-git clone https://github.com/<your-username>/hydroguard-ai.git
+Replace `YOUR_USERNAME` with your GitHub username.
+
+``` bash
+git clone https://github.com/YOUR_USERNAME/hydroguard-ai.git
 cd hydroguard-ai
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Create a Virtual Environment
 
-**Windows (Command Prompt):**
+**Windows**
 
-```bash
+``` bash
 python -m venv myenv
 myenv\Scripts\activate
 ```
 
-**macOS / Linux:**
+**macOS/Linux**
 
-```bash
+``` bash
 python3 -m venv myenv
 source myenv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
-```bash
-pip install --upgrade pip
+``` bash
 pip install -r requirements.txt
 ```
 
-### 4. Prepare trained model files
+### 4. Train the Models
 
-The dashboard expects the model artifacts used by your current implementation to be available under `models_saved/`, including the relevant LSTM, scaler, DQN, and anomaly-detection files.
+Train the LSTM model using the training pipeline:
 
-If these artifacts are not included in the repository, train or generate them using the project's training scripts before starting the dashboard. Check the paths and filenames in the code and update this README if your actual artifact names differ.
-
-### 5. Run the project
-
-Run the data/model training entry point if required by your implementation:
-
-```bash
+``` bash
 python main.py
 ```
 
-Train the reinforcement learning agent if required:
+Train the DQN reinforcement learning agent:
 
-```bash
+``` bash
 python train_rl.py
 ```
 
-Launch the dashboard:
+The trained model artifacts should be saved in the `models_saved/`
+directory.
 
-```bash
+The Isolation Forest models and their scaler must also be trained and
+saved using the corresponding anomaly detection training pipeline.
+
+**Note:** If the required pretrained model files are already available,
+you can use them without retraining. Check that the saved filenames and
+paths match those expected by the dashboard.
+
+### 5. Run the Streamlit Dashboard
+
+``` bash
 streamlit run app/dashboard.py
 ```
 
-Open the local URL printed by Streamlit in your browser.
+Open the local URL displayed in your terminal, usually:
 
-## Dashboard
+``` text
+http://localhost:8501
+```
 
-The Streamlit dashboard is designed to present:
+------------------------------------------------------------------------
 
-- Pipeline sensor readings and trends
-- Section-wise monitoring for A, B, and C
-- LSTM leak-severity predictions
-- Isolation Forest anomaly results and scores
-- DQN-recommended response actions
-- Monitoring alerts and simulation controls
+## 🖥️ Dashboard Features
 
-The exact dashboard elements depend on the current implementation in `app/dashboard.py`.
+The interactive dashboard provides:
 
-## Evaluation and Diagnostics
+-   Individual monitoring of pipeline Sections A, B, and C.
+-   Real-time simulated pressure, flow, and temperature readings.
+-   Sensor trend visualizations.
+-   LSTM-based leak severity predictions.
+-   Isolation Forest anomaly scores and detection status.
+-   Section-wise anomaly alerts and leak localization.
+-   DQN-based recommended pipeline actions.
+-   Alert event history and monitoring status.
+-   Manual Start, Pause, and Reset simulation controls.
 
-The repository includes evaluation and diagnostic scripts for investigating system behaviour. For example:
+------------------------------------------------------------------------
 
-```bash
-python evaluate_robustness.py
+## 🧪 Model Evaluation and Testing
+
+The project includes diagnostic and evaluation scripts to assess model
+reliability.
+
+### False-Positive Analysis
+
+``` bash
 python diagnose_pre_leak_false_alarms.py
 ```
 
-These scripts can help assess behaviour under different simulated conditions, such as sensor noise, small leaks, observation windows, and false alarms. Results depend on the configuration, data, random seed, and model artifacts used. Do not treat a metric from one simulation run as a guarantee of real-world performance.
+Evaluates false alarms under different sensor disturbances, including:
 
-## Future Enhancements
+-   Clean sensor readings.
+-   Random sensor spikes.
+-   Sensor drift.
+-   Missing readings.
+-   Combined disturbances.
 
-- Integrate real or replayed industrial sensor datasets.
-- Add model and data versioning with an MLOps workflow.
-- Improve explainability for anomaly and severity predictions.
-- Expand testing across more operating conditions and simulated fault types.
-- Add secure, read-only telemetry integrations for controlled demonstrations.
-- Evaluate deployment and monitoring workflows before any real-world use.
+### Robustness Evaluation
 
-## Disclaimer
+``` bash
+python evaluate_robustness.py
+```
 
-HydroGuard AI is an educational and portfolio project based on simulated pipeline data. Its predictions and recommended actions are intended for demonstration and decision-support research only. They must not be used as the sole basis for operational, maintenance, or emergency decisions in real pipeline systems.
+Evaluates detection performance under different simulation conditions
+and random seeds.
 
-## Author
+Key evaluation metrics include:
+
+-   Accuracy
+-   Precision
+-   Recall
+-   F1-score
+-   False-positive rate
+-   Detection delay
+-   Leak localization accuracy
+
+### Small Leak Testing
+
+Small-leak evaluation assesses how effectively the anomaly detection
+system identifies less severe leaks. Refer to the relevant evaluation
+scripts and their output for the tested scenarios and results.
+
+------------------------------------------------------------------------
+
+## 🎯 Project Objectives
+
+1.  Detect abnormal pipeline operating conditions.
+2.  Predict potential leak severity from sequential sensor readings.
+3.  Identify the pipeline section associated with anomalies.
+4.  Recommend appropriate pipeline control actions using reinforcement
+    learning.
+5.  Reduce false-positive alerts through stable alert confirmation.
+6.  Evaluate model performance under different simulated operating
+    conditions.
+
+------------------------------------------------------------------------
+
+## 🔮 Future Enhancements
+
+-   Integration with real-time IoT pipeline sensors.
+-   MQTT-based sensor data streaming.
+-   Advanced explainable AI for anomaly detection.
+-   More robust small-leak detection.
+-   Improved reinforcement learning policies.
+-   Cloud deployment and centralized pipeline monitoring.
+-   Advanced predictive maintenance analytics.
+
+------------------------------------------------------------------------
+
+## ⚠️ Disclaimer
+
+HydroGuard AI currently uses a simulated Digital Twin environment and
+trained machine learning models for experimentation and demonstration.
+
+It is intended for educational and research purposes and is **not a
+certified industrial pipeline safety or control system**. DQN
+recommendations should not be used to operate real pipeline
+infrastructure without extensive validation and appropriate safety
+engineering.
+
+------------------------------------------------------------------------
+
+## 👩‍💻 Author
 
 **Heervani Goshika**
 
-AI / Machine Learning | Deep Learning | Reinforcement Learning | Predictive Maintenance
+AI/ML Engineer \| Python \| Deep Learning \| Machine Learning \|
+Reinforcement Learning
 
----
+------------------------------------------------------------------------
 
-If you find this project useful, feel free to star the repository.
+⭐ If you find this project interesting, consider giving it a star!
